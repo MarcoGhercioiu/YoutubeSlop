@@ -1,0 +1,29 @@
+# Secrets: never commit these
+.env
+.secrets/
+client_secret*.json
+token*.json
+
+# Generated output and media
+output/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.m4a
+assets/backgrounds/**
+!assets/backgrounds/.gitkeep
+!assets/backgrounds/README.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/

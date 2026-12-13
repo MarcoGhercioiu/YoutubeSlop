@@ -1,0 +1,40 @@
+# Template 2 (PLACEHOLDER): an agent plays a Wordle-style puzzle on screen while a
+# voice narrates its thinking. The agent is not built yet; running this template
+# stops with a clear message. See src/youtubeslop/agents/wordle.py.
+id: wordle_daily
+name: Puzzle agent plays Wordle
+format: vertical
+duration_seconds: {min: 45, max: 60}
+
+background:
+  kind: puzzle_agent
+  agent: wordle
+  url: null                 # the puzzle page to play (check the site's terms first)
+
+script:
+  system_prompt: |
+    You narrate a puzzle being solved on screen. Explain each guess as if thinking
+    out loud, react to the clues, and keep the tension up until the final answer.
+  story_prompt: |
+    Narrate this puzzle play-through about {topic}.
+    Mood: {mood}. {mood_direction}
+    Length: about {target_words} words.
+    Also write a title, a two-sentence description, and 5 to 8 tags.
+  topics:
+    - today's puzzle
+  title_styles:
+    - a question about whether it gets solved in time
+
+voices:
+  - name: hype
+    voice_id: ${ELEVENLABS_VOICE_HYPE}
+
+moods:
+  - name: competitive
+    direction: Quick, excited, a sports commentator calling a close match.
+    stability: 0.35
+    style: 0.6
+
+upload:
+  privacy: private
+  category_id: "20"

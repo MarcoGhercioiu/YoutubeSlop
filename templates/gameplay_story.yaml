@@ -1,0 +1,68 @@
+# Template 1: a narrated story over background gameplay footage (Shorts format).
+# Each run picks one topic, voice, mood and title style from the pools below,
+# so videos from this template vary instead of repeating.
+id: gameplay_story
+name: Story over gameplay footage
+format: vertical            # vertical (Shorts, 1080x1920) or landscape (1920x1080)
+duration_seconds: {min: 40, max: 55}
+
+background:
+  kind: footage
+  directory: assets/backgrounds/minecraft   # put your own clips here (gitignored)
+
+script:
+  system_prompt: |
+    You write short spoken scripts for YouTube Shorts. The script is read aloud by a
+    voice actor over unrelated gameplay footage, so it must hold attention on its own.
+    Open with a hook in the first sentence. Use plain spoken language and short
+    sentences. End with a satisfying twist or payoff, not a call to subscribe.
+    Every script must be original; never retell a known story or a real person's post.
+  story_prompt: |
+    Write a story about: {topic}.
+    Mood: {mood}. {mood_direction}
+    Length: about {target_words} words (roughly {target_seconds} seconds spoken).
+    Also write a title (under 70 characters), a two-sentence description, and 5 to 8 tags.
+  topics:
+    - a neighbour who keeps leaving strange notes on the narrator's door
+    - the night shift at a 24-hour laundromat where one machine never stops
+    - a group project where one teammate secretly did everything
+    - finding an old voicemail that was never listened to
+    - a road trip where the GPS keeps suggesting the same wrong exit
+    - the first day at a job where nobody will say what happened to the last person
+  title_styles:
+    - a question that makes the viewer need the answer
+    - a short, plain statement of the strangest detail
+    - a first-person confession
+
+voices:
+  - name: storyteller
+    voice_id: ${ELEVENLABS_VOICE_STORYTELLER}
+  - name: calm
+    voice_id: ${ELEVENLABS_VOICE_CALM}
+
+moods:
+  - name: eerie
+    direction: Slow, quiet, building unease.
+    stability: 0.55
+    style: 0.35
+  - name: funny
+    direction: Dry, deadpan humour with well-timed beats.
+    stability: 0.4
+    style: 0.5
+  - name: heartfelt
+    direction: Warm and sincere, with a small lump-in-the-throat moment.
+    stability: 0.6
+    style: 0.3
+
+captions:
+  words_per_chunk: 3
+  font: Arial Black
+  font_size: 88
+  position: middle
+
+upload:
+  privacy: private          # always start private; publish by hand after a check
+  category_id: "24"         # 24 = Entertainment
+  made_for_kids: false
+  contains_synthetic_media: true
+  default_tags: [story, shorts]
